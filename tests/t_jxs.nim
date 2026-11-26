@@ -1102,6 +1102,70 @@ test "jxs CBR rate allocation hits the exact byte target":
   check hh1.value.pih.ppih != 0
   check decodeJxsRaw(cbr1.value.cs).ok
 
+test "jxs subsampled RCT is rejected as invalid (Annex F.2)":
+  # Cpih=1 requires sx=sy=1 for i<3 (reference: "Annex F.2 hard
+  # requirements", Error::invalid). The RCT is a per-sample triplet
+  # lifting — undefined across different-sized planes — so this is a
+  # malformed stream (ekDecoding), not an unimplemented feature.
+  var pb = pihBody(3, 8, 8)
+  pb[21] = 0x01 # Cpih=1
+  var cs = @[0xFF'u8, 0x10]
+  cs.add(seg(0xFF50, []))
+  cs.add(seg(0xFF12, pb))
+  cs.add(seg(0xFF13, [8'u8, 0x11, 8, 0x21, 8, 0x21])) # 422 sampling
+  cs.add(seg(0xFF14, newSeq[uint8](24))) # 12 existing bands x (G,P)
+  cs.add(seg(0xFF20, [0'u8, 0]))
+  cs.add(@[0xFF'u8, 0x11])
+  let h = parseJxsCodestream(cs)
+  check not h.ok
+  check h.err.kind == ekDecoding
+  let d = decodeJxsRaw(cs)
+  check not d.ok
+  check d.err.kind == ekDecoding
+  # Nc<3 with Cpih=1 is the same class of violation.
+  var pb2 = pihBody(2, 8, 8)
+  pb2[21] = 0x01
+  var cs2 = @[0xFF'u8, 0x10]
+  cs2.add(seg(0xFF50, []))
+  cs2.add(seg(0xFF12, pb2))
+  cs2.add(seg(0xFF13, [8'u8, 0x11, 8, 0x11]))
+  cs2.add(seg(0xFF14, newSeq[uint8](16))) # 8 existing bands x (G,P)
+  cs2.add(seg(0xFF20, [0'u8, 0]))
+  cs2.add(@[0xFF'u8, 0x11])
+  let h2 = parseJxsCodestream(cs2)
+  check not h2.ok
+  check h2.err.kind == ekDecoding
+  # Encoder refuses to emit it, too.
+  var pl = newSeq[uint16](16 * 16)
+  var pc = newSeq[uint16](8 * 16)
+  let enc = jxsEncodeLossless(16, 16, @[pl, pc, pc], 8, 1, 1, 1, 0,
+    false, @[(1'u8, 1'u8), (2'u8, 1'u8), (2'u8, 1'u8)])
+  check not enc.ok
+  check enc.err.kind == ekDecoding
+
+test "jxs RCT with fewer than 3 decomposed comps is invalid":
+  # Nc=4, Sd=2, Cpih=1: only 2 comps reach the RCT. The gate fires
+  # first in jxsDecodePicture, before any slice data is touched.
+  var planes = newSeq[seq[uint16]](4)
+  for c in 0..<4:
+    planes[c] = newSeq[uint16](16 * 16)
+    for i in 0..<planes[c].len: planes[c][i] = uint16(i mod 251)
+  let enc = jxsEncodeLossless(16, 16, planes, 8, 1, 1, 1, 0,
+    false, @[], 0, 0, 0, 0, 0, 0, 0, 0, 1)
+  check enc.ok # Nc=4, Sd=1, Cpih=1 is fine (Nc-Sd=3)
+  let h0 = parseJxsCodestream(enc.value)
+  check h0.ok
+  check h0.value.cwdSd == 1
+  var h = h0.value
+  h.cwdSd = 2
+  # Fresh WGT for the Sd=2 layout: NL1/1 → 4 betas × 2 decomposed comps
+  # + 2 suppressed tails = 10 entries × (G,P).
+  let planR = jxsBuildPlan(h.pih, h.comps, newSeq[uint8](20), 2)
+  check planR.ok
+  let d = jxsDecodePicture(newSeq[uint8](0), h, planR.value)
+  check not d.ok
+  check d.err.kind == ekDecoding
+
 test "jxs chroma-local beta drops deep LH/HH for sy=2":
   # NL 2/2 → Nβ=7. sy=2 loses one vertical level: picture β=2,3
   # (LH/HH at dy=2) have no chroma band; the rest map 1:1/proxy.

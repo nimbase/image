@@ -1828,11 +1828,10 @@ proc parseJxsCodestream*(cs: openArray[uint8]): ImageResult[JxsHeaders] =
       return err[JxsHeaders](decodingError("jxs: (18,6) needs CAP bit 2/3"))
   if h.pih.cpih == 1:
     if h.comps.len < 3:
-      return err[JxsHeaders](unsupportedError(ukGenericFeature,
-        "jxs: RCT needs Nc >= 3"))
+      return err[JxsHeaders](decodingError("jxs: RCT needs Nc >= 3"))
     for i in 0..<3:
       if h.comps[i].sx != 1 or h.comps[i].sy != 1:
-        return err[JxsHeaders](unsupportedError(ukGenericFeature,
+        return err[JxsHeaders](decodingError(
           "jxs: RCT with subsampled component"))
   if h.pih.cpih == 3 and h.comps.len < 4:
     return err[JxsHeaders](decodingError("jxs: Star-Tetrix needs Nc >= 4"))
@@ -2653,7 +2652,7 @@ proc jxsDecodePicture*(cs: openArray[uint8], h: JxsHeaders,
   ## post-colour-transform sample planes (row-major ints).
   if plan.sd > 0 and h.pih.cpih == 1 and
       (h.pih.nc.int - plan.sd.int) < 3:
-    return err[seq[seq[int]]](unsupportedError(ukGenericFeature,
+    return err[seq[seq[int]]](decodingError(
       "jxs: RCT needs Nc-Sd >= 3"))
   if h.pih.cpih != 0 and h.pih.cpih != 1 and h.pih.cpih != 3:
     return err[seq[seq[int]]](unsupportedError(ukGenericFeature,
@@ -2671,12 +2670,11 @@ proc jxsDecodePicture*(cs: openArray[uint8], h: JxsHeaders,
   if h.pih.bw < bMax:
     return err[seq[seq[int]]](decodingError("jxs: Bw below B[i]"))
   if h.pih.cpih == 1 and h.comps.len < 3:
-    return err[seq[seq[int]]](unsupportedError(ukGenericFeature,
-      "jxs: RCT needs Nc >= 3"))
+    return err[seq[seq[int]]](decodingError("jxs: RCT needs Nc >= 3"))
   if h.pih.cpih == 1:
     for i in 0..<min(3, h.comps.len):
       if h.comps[i].sx != 1 or h.comps[i].sy != 1:
-        return err[seq[seq[int]]](unsupportedError(ukGenericFeature,
+        return err[seq[seq[int]]](decodingError(
           "jxs: RCT with subsampled component"))
   if h.pih.cpih == 0 and h.comps.len == 1:
     if h.comps[0].sx != 1 or h.comps[0].sy != 1:
