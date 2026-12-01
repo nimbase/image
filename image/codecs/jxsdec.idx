@@ -1,0 +1,135 @@
+nimTitle	jxsdec	image/codecs/jxsdec.html	module image/codecs/jxsdec		0
+nim	JxsSoc	image/codecs/jxsdec.html#JxsSoc	const JxsSoc		22
+nim	JxsEoc	image/codecs/jxsdec.html#JxsEoc	const JxsEoc		23
+nim	JxsMkrPih	image/codecs/jxsdec.html#JxsMkrPih	const JxsMkrPih		24
+nim	JxsMkrCdt	image/codecs/jxsdec.html#JxsMkrCdt	const JxsMkrCdt		25
+nim	JxsMkrWgt	image/codecs/jxsdec.html#JxsMkrWgt	const JxsMkrWgt		26
+nim	JxsMkrCom	image/codecs/jxsdec.html#JxsMkrCom	const JxsMkrCom		27
+nim	JxsMkrNlt	image/codecs/jxsdec.html#JxsMkrNlt	const JxsMkrNlt		28
+nim	JxsMkrCwd	image/codecs/jxsdec.html#JxsMkrCwd	const JxsMkrCwd		29
+nim	JxsMkrCts	image/codecs/jxsdec.html#JxsMkrCts	const JxsMkrCts		30
+nim	JxsMkrCrg	image/codecs/jxsdec.html#JxsMkrCrg	const JxsMkrCrg		31
+nim	JxsMkrSlh	image/codecs/jxsdec.html#JxsMkrSlh	const JxsMkrSlh		32
+nim	JxsMkrCap	image/codecs/jxsdec.html#JxsMkrCap	const JxsMkrCap		33
+nim	JxsSigBox	image/codecs/jxsdec.html#JxsSigBox	const JxsSigBox		35
+nim	JxsPih	image/codecs/jxsdec.html#JxsPih	object JxsPih		40
+nim	JxsComp	image/codecs/jxsdec.html#JxsComp	object JxsComp		65
+nim	JxsSlice	image/codecs/jxsdec.html#JxsSlice	object JxsSlice		70
+nim	JxsHeaders	image/codecs/jxsdec.html#JxsHeaders	object JxsHeaders		75
+nim	JxsInfo	image/codecs/jxsdec.html#JxsInfo	object JxsInfo		98
+nim	isJxsFile	image/codecs/jxsdec.html#isJxsFile,openArray[uint8]	proc isJxsFile(data: openArray[uint8]): bool		116
+nim	probeJxs	image/codecs/jxsdec.html#probeJxs,openArray[uint8]	proc probeJxs(data: openArray[uint8]): bool		122
+nim	JxsBandWeight	image/codecs/jxsdec.html#JxsBandWeight	object JxsBandWeight		209
+nim	JxsBand	image/codecs/jxsdec.html#JxsBand	object JxsBand		213
+nim	JxsPacketEntry	image/codecs/jxsdec.html#JxsPacketEntry	object JxsPacketEntry		221
+nim	JxsPrecinctPlan	image/codecs/jxsdec.html#JxsPrecinctPlan	object JxsPrecinctPlan		225
+nim	JxsSlicePlan	image/codecs/jxsdec.html#JxsSlicePlan	object JxsSlicePlan		236
+nim	JxsPicturePlan	image/codecs/jxsdec.html#JxsPicturePlan	object JxsPicturePlan		242
+nim	divCeil32	image/codecs/jxsdec.html#divCeil32,uint32,uint32	proc divCeil32(a, b: uint32): uint32		259
+nim	satSub32	image/codecs/jxsdec.html#satSub32,uint32,uint32	proc satSub32(a, b: uint32): uint32		262
+nim	satSub8	image/codecs/jxsdec.html#satSub8,uint8,uint8	proc satSub8(a, b: uint8): uint8		265
+nim	jxsFDiv2	image/codecs/jxsdec.html#jxsFDiv2,int	proc jxsFDiv2(a: int): int		268
+nim	jxsFDiv4	image/codecs/jxsdec.html#jxsFDiv4,int	proc jxsFDiv4(a: int): int		272
+nim	jxsNBeta	image/codecs/jxsdec.html#jxsNBeta,uint8,uint8	proc jxsNBeta(nlx, nly: uint8): uint32		276
+nim	jxsBetaLevels	image/codecs/jxsdec.html#jxsBetaLevels,uint32,uint8,uint8	proc jxsBetaLevels(beta: uint32; nlx, nly: uint8): tuple[dx, dy: uint32, tx, ty: bool]		281
+nim	jxsPicBetaToLocal	image/codecs/jxsdec.html#jxsPicBetaToLocal,uint32,uint8,uint8,uint8	proc jxsPicBetaToLocal(betaPic: uint32; nlx, nlyPic, sy: uint8): int		302
+nim	jxsBuildPlan	image/codecs/jxsdec.html#jxsBuildPlan,JxsPih,seq[JxsComp],openArray[uint8],uint8	proc jxsBuildPlan(pih: JxsPih; comps: seq[JxsComp]; wgt: openArray[uint8]; sd: uint8): ImageResult[\n    JxsPicturePlan]		472
+nim	JxsBitReader	image/codecs/jxsdec.html#JxsBitReader	object JxsBitReader		609
+nim	JxsPrecinctHdr	image/codecs/jxsdec.html#JxsPrecinctHdr	object JxsPrecinctHdr		613
+nim	JxsPacketHdr	image/codecs/jxsdec.html#JxsPacketHdr	object JxsPacketHdr		620
+nim	jxsBrRemaining	image/codecs/jxsdec.html#jxsBrRemaining,JxsBitReader	proc jxsBrRemaining(r: JxsBitReader): int		652
+nim	jxsBrConsumed	image/codecs/jxsdec.html#jxsBrConsumed,JxsBitReader	proc jxsBrConsumed(r: JxsBitReader): int		655
+nim	jxsBrAtByte	image/codecs/jxsdec.html#jxsBrAtByte,JxsBitReader	proc jxsBrAtByte(r: JxsBitReader): bool		658
+nim	jxsVlc	image/codecs/jxsdec.html#jxsVlc,JxsBitReader,int,int	proc jxsVlc(r: var JxsBitReader; rv, tv: int): ImageResult[int]		675
+nim	jxsParsePrecinctHdr	image/codecs/jxsdec.html#jxsParsePrecinctHdr,openArray[uint8],JxsPrecinctPlan	proc jxsParsePrecinctHdr(data: openArray[uint8]; prec: JxsPrecinctPlan): ImageResult[\n    JxsPrecinctHdr]		692
+nim	jxsUseShortHeader	image/codecs/jxsdec.html#jxsUseShortHeader,JxsPih	proc jxsUseShortHeader(pih: JxsPih): bool		724
+nim	jxsParsePacketHdr	image/codecs/jxsdec.html#jxsParsePacketHdr,openArray[uint8],bool	proc jxsParsePacketHdr(data: openArray[uint8]; shortForm: bool): ImageResult[\n    JxsPacketHdr]		727
+nim	jxsTruncT	image/codecs/jxsdec.html#jxsTruncT,uint8,uint8,uint8,uint8	proc jxsTruncT(q, g, pr, r: uint8): uint8		747
+nim	jxsTruncTable	image/codecs/jxsdec.html#jxsTruncTable,uint8,uint8,seq[JxsBand]	proc jxsTruncTable(q, r: uint8; bands: seq[JxsBand]): seq[uint8]		754
+nim	jxsNcg	image/codecs/jxsdec.html#jxsNcg,uint32,uint8	proc jxsNcg(wpb: uint32; ng: uint8): uint32		761
+nim	jxsNs	image/codecs/jxsdec.html#jxsNs,uint32,uint8,uint8	proc jxsNs(wpb: uint32; ng, ss: uint8): uint32		765
+nim	JxsBandCoef	image/codecs/jxsdec.html#JxsBandCoef	object JxsBandCoef		775
+nim	JxsPrecinctState	image/codecs/jxsdec.html#JxsPrecinctState	object JxsPrecinctState		782
+nim	JxsPrecinctTop	image/codecs/jxsdec.html#JxsPrecinctTop	object JxsPrecinctTop		787
+nim	jxsInitState	image/codecs/jxsdec.html#jxsInitState,seq[JxsBand],uint8	proc jxsInitState(bands: seq[JxsBand]; ng: uint8): JxsPrecinctState		791
+nim	jxsCaptureTop	image/codecs/jxsdec.html#jxsCaptureTop,seq[JxsBand],uint8,seq[uint8],JxsPrecinctState	proc jxsCaptureTop(bands: seq[JxsBand]; ng: uint8; trunc: seq[uint8];\n              st: JxsPrecinctState): JxsPrecinctTop		806
+nim	JxsBodyOut	image/codecs/jxsdec.html#JxsBodyOut	object JxsBodyOut		825
+nim	jxsDecodePacketBody	image/codecs/jxsdec.html#jxsDecodePacketBody,openArray[uint8],seq[JxsBand],uint8,uint8,uint8,uint8,uint8,seq[uint8],seq[uint8],JxsPacketHdr,seq[JxsPacketEntry],JxsPrecinctState,Option[JxsPrecinctTop]	proc jxsDecodePacketBody(data: openArray[uint8]; bands: seq[JxsBand];\n                    ng, ss, br, fs, rm: uint8; trunc: seq[uint8];\n                    dModes: seq[uint8]; pkt: JxsPacketHdr;\n                    layout: seq[JxsPacketEntry]; state: var JxsPrecinctState;\n                    top: Option[JxsPrecinctTop]): ImageResult[JxsBodyOut]		829
+nim	jxsSynthLine	image/codecs/jxsdec.html#jxsSynthLine,openArray[int],openArray[int],openArray[int]	proc jxsSynthLine(low, high: openArray[int]; outP: var openArray[int])		1048
+nim	jxsAnalyseLine	image/codecs/jxsdec.html#jxsAnalyseLine,openArray[int],openArray[int],openArray[int]	proc jxsAnalyseLine(x: openArray[int]; low, high: var openArray[int])		1064
+nim	jxsSynthRows	image/codecs/jxsdec.html#jxsSynthRows,seq[int],int,int	proc jxsSynthRows(buf: var seq[int]; w, h: int)		1080
+nim	jxsAnalyseRows	image/codecs/jxsdec.html#jxsAnalyseRows,seq[int],int,int	proc jxsAnalyseRows(buf: var seq[int]; w, h: int)		1093
+nim	jxsBandDims	image/codecs/jxsdec.html#jxsBandDims,int,int,uint32,uint32,bool,bool	proc jxsBandDims(wc, hc: int; dx, dy: uint32; tx, ty: bool): tuple[w, h: int]		1106
+nim	jxsInverse2d	image/codecs/jxsdec.html#jxsInverse2d,int,int,openArray[int],openArray[int],openArray[int],openArray[int],seq[int]	proc jxsInverse2d(w, h: int; ll, hl, lh, hh: openArray[int]; outP: var seq[int]): ImageResult[\n    bool]		1123
+nim	jxsForward2d	image/codecs/jxsdec.html#jxsForward2d,int,int,openArray[int],openArray[int],openArray[int],openArray[int],openArray[int]	proc jxsForward2d(w, h: int; input: openArray[int];\n             ll, hl, lh, hh: var openArray[int]): ImageResult[bool]		1149
+nim	jxsInverseCascade	image/codecs/jxsdec.html#jxsInverseCascade,int,int,uint8,uint8,seq[seq[int]],seq[int]	proc jxsInverseCascade(wc, hc: int; nlx, nly: uint8; bands: seq[seq[int]];\n                  outP: var seq[int]): ImageResult[bool]		1175
+nim	jxsForwardCascade	image/codecs/jxsdec.html#jxsForwardCascade,int,int,uint8,uint8,openArray[int]	proc jxsForwardCascade(wc, hc: int; nlx, nly: uint8; input: openArray[int]): ImageResult[\n    seq[seq[int]]]		1250
+nim	jxsDequantDeadzone	image/codecs/jxsdec.html#jxsDequantDeadzone,JxsBandCoef,uint8,uint8,seq[int]	proc jxsDequantDeadzone(cf: JxsBandCoef; t, ng: uint8; outP: var seq[int])		1322
+nim	jxsDequantUniform	image/codecs/jxsdec.html#jxsDequantUniform,JxsBandCoef,uint8,uint8,seq[int]	proc jxsDequantUniform(cf: JxsBandCoef; t, ng: uint8; outP: var seq[int])		1342
+nim	jxsDequantPrecinct	image/codecs/jxsdec.html#jxsDequantPrecinct,uint8,seq[JxsBand],uint8,seq[uint8],seq[JxsBandCoef],uint8	proc jxsDequantPrecinct(qpih: uint8; bands: seq[JxsBand]; ng: uint8;\n                   trunc: seq[uint8]; coefs: seq[JxsBandCoef]; fq: uint8): seq[\n    seq[int]]		1369
+nim	JxsBoxFtyp	image/codecs/jxsdec.html#JxsBoxFtyp	const JxsBoxFtyp		1389
+nim	JxsBoxHeader	image/codecs/jxsdec.html#JxsBoxHeader	const JxsBoxHeader		1390
+nim	JxsBoxIhdr	image/codecs/jxsdec.html#JxsBoxIhdr	const JxsBoxIhdr		1391
+nim	JxsBoxColr	image/codecs/jxsdec.html#JxsBoxColr	const JxsBoxColr		1392
+nim	JxsBrandJxs	image/codecs/jxsdec.html#JxsBrandJxs	const JxsBrandJxs		1393
+nim	JxsFileMeta	image/codecs/jxsdec.html#JxsFileMeta	object JxsFileMeta		1396
+nim	parseJxsFile	image/codecs/jxsdec.html#parseJxsFile,openArray[uint8]	proc parseJxsFile(data: openArray[uint8]): ImageResult[JxsFileMeta]		1425
+nim	JxsNlt	image/codecs/jxsdec.html#JxsNlt	object JxsNlt		1555
+nim	jxsParseNlt	image/codecs/jxsdec.html#jxsParseNlt,openArray[uint8]	proc jxsParseNlt(body: openArray[uint8]): ImageResult[JxsNlt]		1566
+nim	jxsNltQuad	image/codecs/jxsdec.html#jxsNltQuad,int,int,int,int	proc jxsNltQuad(v, bw, bc: int; dco: int): int		1598
+nim	jxsNltExt	image/codecs/jxsdec.html#jxsNltExt,int,uint8,uint8,uint32,uint32,uint8	proc jxsNltExt(v: int; bw, bc: uint8; t1, t2: uint32; e: uint8): int		1614
+nim	jxsNltOut	image/codecs/jxsdec.html#jxsNltOut,seq[int],uint8,uint8,JxsNlt	proc jxsNltOut(omega: seq[int]; bw, bc: uint8; nlt: JxsNlt): ImageResult[seq[uint8]]		1644
+nim	parseJxsCodestream	image/codecs/jxsdec.html#parseJxsCodestream,openArray[uint8]	proc parseJxsCodestream(cs: openArray[uint8]): ImageResult[JxsHeaders]		1669
+nim	jxsFDivPow2	image/codecs/jxsdec.html#jxsFDivPow2,int,int	proc jxsFDivPow2(a: int; n: int): int		1928
+nim	jxsLinearOut	image/codecs/jxsdec.html#jxsLinearOut,seq[int],uint8,uint8	proc jxsLinearOut(omega: seq[int]; bw, bc: uint8): ImageResult[seq[uint8]]		1934
+nim	jxsInverseRct	image/codecs/jxsdec.html#jxsInverseRct,seq[seq[int]]	proc jxsInverseRct(planes: var seq[seq[int]])		1955
+nim	jxsForwardRct	image/codecs/jxsdec.html#jxsForwardRct,seq[seq[int]]	proc jxsForwardRct(planes: var seq[seq[int]])		1967
+nim	JxsCts	image/codecs/jxsdec.html#JxsCts	object JxsCts		1982
+nim	jxsParseCts	image/codecs/jxsdec.html#jxsParseCts,openArray[uint8]	proc jxsParseCts(body: openArray[uint8]): ImageResult[JxsCts]		1987
+nim	jxsParseCrg	image/codecs/jxsdec.html#jxsParseCrg,openArray[uint8],int	proc jxsParseCrg(body: openArray[uint8]; nc: int): ImageResult[\n    seq[tuple[x, y: uint16]]]		2002
+nim	jxsQuant12	image/codecs/jxsdec.html#jxsQuant12,uint16	proc jxsQuant12(v: uint16): uint8		2013
+nim	jxsCfaPatternType	image/codecs/jxsdec.html#jxsCfaPatternType,seq[tuple[uint16,uint16]]	proc jxsCfaPatternType(es: seq[tuple[x, y: uint16]]): int		2016
+nim	jxsDisplacement	image/codecs/jxsdec.html#jxsDisplacement,int,int	proc jxsDisplacement(ct: int; c: int): tuple[dx, dy: int]		2032
+nim	jxsComponentAt	image/codecs/jxsdec.html#jxsComponentAt,int,uint8,uint8	proc jxsComponentAt(ct: int; dx, dy: uint8): int		2043
+nim	jxsStAccess	image/codecs/jxsdec.html#jxsStAccess,int,int,int,int,array[,int],array[,int],int,int,int,int,int	proc jxsStAccess(wf, hf, cf, ct: int; dx, dy: array[4, int]; c, x, y, rx, ry: int): tuple[\n    cc, xx, yy: int]		2059
+nim	jxsInverseStarTetrix	image/codecs/jxsdec.html#jxsInverseStarTetrix,seq[seq[int]],int,int,uint8,uint8,int,int	proc jxsInverseStarTetrix(planes: var seq[seq[int]]; wf, hf: int; e1, e2: uint8;\n                     ct, cf: int): ImageResult[bool]		2079
+nim	jxsForwardStarTetrix	image/codecs/jxsdec.html#jxsForwardStarTetrix,seq[seq[int]],int,int,uint8,uint8,int,int	proc jxsForwardStarTetrix(planes: var seq[seq[int]]; wf, hf: int; e1, e2: uint8;\n                     ct, cf: int): ImageResult[bool]		2164
+nim	jxsYcbcrPixel	image/codecs/jxsdec.html#jxsYcbcrPixel,int,int,int,uint8	proc jxsYcbcrPixel(y, cb, cr: int; bd: uint8; fullRange = false): tuple[r, g, b: int]		2249
+nim	jxsLog2Sy	image/codecs/jxsdec.html#jxsLog2Sy,uint8	proc jxsLog2Sy(sy: uint8): int		2296
+nim	jpUnrestricted	image/codecs/jxsdec.html#jpUnrestricted	JxsProfile.jpUnrestricted		2311
+nim	jpLight42210	image/codecs/jxsdec.html#jpLight42210	JxsProfile.jpLight42210		2311
+nim	jpLight44412	image/codecs/jxsdec.html#jpLight44412	JxsProfile.jpLight44412		2311
+nim	jpLightSubline42210	image/codecs/jxsdec.html#jpLightSubline42210	JxsProfile.jpLightSubline42210		2311
+nim	jpMain42210	image/codecs/jxsdec.html#jpMain42210	JxsProfile.jpMain42210		2311
+nim	jpMain44412	image/codecs/jxsdec.html#jpMain44412	JxsProfile.jpMain44412		2311
+nim	jpMain444412	image/codecs/jxsdec.html#jpMain444412	JxsProfile.jpMain444412		2311
+nim	jpHigh44412	image/codecs/jxsdec.html#jpHigh44412	JxsProfile.jpHigh44412		2311
+nim	jpHigh444412	image/codecs/jxsdec.html#jpHigh444412	JxsProfile.jpHigh444412		2311
+nim	JxsProfile	image/codecs/jxsdec.html#JxsProfile	enum JxsProfile		2311
+nim	jcMono	image/codecs/jxsdec.html#jcMono	JxsChroma.jcMono		2315
+nim	jc422	image/codecs/jxsdec.html#jc422	JxsChroma.jc422		2315
+nim	jc420	image/codecs/jxsdec.html#jc420	JxsChroma.jc420		2315
+nim	jc444	image/codecs/jxsdec.html#jc444	JxsChroma.jc444		2315
+nim	jc4224	image/codecs/jxsdec.html#jc4224	JxsChroma.jc4224		2315
+nim	jc4444	image/codecs/jxsdec.html#jc4444	JxsChroma.jc4444		2315
+nim	jcOther	image/codecs/jxsdec.html#jcOther	JxsChroma.jcOther		2315
+nim	JxsChroma	image/codecs/jxsdec.html#JxsChroma	enum JxsChroma		2315
+nim	jxsProfileOf	image/codecs/jxsdec.html#jxsProfileOf,uint16	proc jxsProfileOf(ppih: uint16): tuple[ok: bool, p: JxsProfile]		2318
+nim	jxsMaxBpp	image/codecs/jxsdec.html#jxsMaxBpp,JxsProfile	proc jxsMaxBpp(p: JxsProfile): uint32		2331
+nim	jxsClassifyChroma	image/codecs/jxsdec.html#jxsClassifyChroma,seq[uint8],seq[uint8]	proc jxsClassifyChroma(sx, sy: seq[uint8]): JxsChroma		2339
+nim	jxsLevelBounds	image/codecs/jxsdec.html#jxsLevelBounds,uint8	proc jxsLevelBounds(hi: uint8): tuple[ok: bool, w, h: uint32, l: uint64]		2353
+nim	jxsSublevelNbpp	image/codecs/jxsdec.html#jxsSublevelNbpp,uint8	proc jxsSublevelNbpp(lo: uint8): tuple[known: bool, nbpp: uint32, full: bool]		2367
+nim	jxsCheckProfile	image/codecs/jxsdec.html#jxsCheckProfile,JxsHeaders	proc jxsCheckProfile(h: JxsHeaders): ImageResult[bool]		2378
+nim	jxsCheckLevel	image/codecs/jxsdec.html#jxsCheckLevel,JxsHeaders,int	proc jxsCheckLevel(h: JxsHeaders; csLen: int): ImageResult[bool]		2453
+nim	jxsGatherPrecinct	image/codecs/jxsdec.html#jxsGatherPrecinct,JxsPrecinctPlan,JxsPicturePlan,JxsHeaders,seq[seq[int]],seq[seq[seq[int]]],seq[seq[int]]	proc jxsGatherPrecinct(prec: JxsPrecinctPlan; plan: JxsPicturePlan; h: JxsHeaders;\n                  deq: seq[seq[int]]; gathered: var seq[seq[seq[int]]];\n                  samples: var seq[seq[int]]): ImageResult[bool]		2483
+nim	jxsDecodeSlice	image/codecs/jxsdec.html#jxsDecodeSlice,openArray[uint8],JxsSlicePlan,JxsPicturePlan,JxsHeaders,seq[seq[seq[int]]],seq[seq[int]]	proc jxsDecodeSlice(sliceData: openArray[uint8]; sPlan: JxsSlicePlan;\n               plan: JxsPicturePlan; h: JxsHeaders;\n               gathered: var seq[seq[seq[int]]]; samples: var seq[seq[int]]): ImageResult[\n    bool]		2563
+nim	jxsDecodePicture	image/codecs/jxsdec.html#jxsDecodePicture,openArray[uint8],JxsHeaders,JxsPicturePlan	proc jxsDecodePicture(cs: openArray[uint8]; h: JxsHeaders; plan: JxsPicturePlan): ImageResult[\n    seq[seq[int]]]		2647
+nim	jxsCheckFileMeta	image/codecs/jxsdec.html#jxsCheckFileMeta,JxsFileMeta,JxsHeaders	proc jxsCheckFileMeta(m: JxsFileMeta; h: JxsHeaders): ImageResult[bool]		2782
+nim	jxsInfo	image/codecs/jxsdec.html#jxsInfo,openArray[uint8]	proc jxsInfo(data: openArray[uint8]): ImageResult[JxsInfo]		2793
+nim	decodeJxsRawEx	image/codecs/jxsdec.html#decodeJxsRawEx,openArray[uint8],int	proc decodeJxsRawEx(data: openArray[uint8]; matrix = -1; fullRange = false): ImageResult[\n    DynamicImage]		2809
+nim	decodeJxsRaw	image/codecs/jxsdec.html#decodeJxsRaw,openArray[uint8]	proc decodeJxsRaw(data: openArray[uint8]): ImageResult[DynamicImage]		3046
+nim	JxsDecodedComp	image/codecs/jxsdec.html#JxsDecodedComp	object JxsDecodedComp		3051
+nim	JxsDecodedComps	image/codecs/jxsdec.html#JxsDecodedComps	object JxsDecodedComps		3061
+nim	decodeJxsComponentsRaw	image/codecs/jxsdec.html#decodeJxsComponentsRaw,openArray[uint8]	proc decodeJxsComponentsRaw(data: openArray[uint8]): ImageResult[JxsDecodedComps]		3067
+nim	decodeJxsComponents	image/codecs/jxsdec.html#decodeJxsComponents,openArray[uint8]	proc decodeJxsComponents(data: openArray[uint8]): ImageResult[JxsDecodedComps]		3099
+nim	decodeJxs	image/codecs/jxsdec.html#decodeJxs,openArray[uint8]	proc decodeJxs(data: openArray[uint8]): ImageResult[DynamicImage]		3114
